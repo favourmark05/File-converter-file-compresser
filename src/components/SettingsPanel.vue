@@ -83,7 +83,7 @@ const sizes = [
         <label
           v-for="m in modes"
           :key="m.value"
-          class="group relative flex cursor-pointer gap-3 border-b border-rule py-3 transition-colors duration-150 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+          class="group relative flex cursor-pointer gap-3 border-b border-rule py-3 transition-colors duration-150 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
         >
           <input
             v-model="options.mode"
@@ -94,11 +94,11 @@ const sizes = [
             :data-testid="`mode-${m.value}`"
           />
           <span
-            class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border-[1.5px] border-muted transition-colors duration-150 group-hover:border-ink peer-checked:border-ink"
+            class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border-[1.5px] border-muted transition-colors duration-150 group-hover:border-brand peer-checked:border-brand"
             aria-hidden="true"
           >
             <span
-              class="size-2 scale-0 rounded-full bg-ink transition-transform duration-150 ease-out group-has-checked:scale-100"
+              class="size-2 scale-0 rounded-full bg-brand transition-transform duration-150 ease-out group-has-checked:scale-100"
             />
           </span>
           <span>

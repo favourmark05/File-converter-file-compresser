@@ -36,7 +36,7 @@ const steps = [
         <ol class="mt-4 grid gap-6 sm:grid-cols-3 sm:gap-8">
           <li v-for="(s, i) in steps" :key="s.title" class="flex gap-3">
             <span
-              class="flex size-6 shrink-0 items-center justify-center rounded-full border border-ink text-xs font-semibold nums"
+              class="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-semibold text-on-brand nums"
               aria-hidden="true"
               >{{ i + 1 }}</span
             >

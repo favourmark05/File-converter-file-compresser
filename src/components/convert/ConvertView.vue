@@ -44,7 +44,7 @@ const willCombine = computed(() => options.value.combine && !!combineTarget.valu
       />
 
       <section v-if="items.length" aria-labelledby="convert-list-title">
-        <div class="border-b-2 border-ink pb-3">
+        <div class="border-b-2 border-brand pb-3">
           <h2 id="convert-list-title" class="text-lg font-semibold tracking-tight">
             Files to convert
             <span class="font-normal text-muted nums">({{ items.length }})</span>
@@ -52,7 +52,7 @@ const willCombine = computed(() => options.value.combine && !!combineTarget.valu
         </div>
 
         <div
-          class="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-rule bg-wash/60 px-3 py-3 sm:px-4"
+          class="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-brand-tint bg-brand-wash/70 px-3 py-3 sm:px-4"
         >
           <TargetSelect
             v-if="commonTargets.length > 1 || items.length > 1"
@@ -112,7 +112,7 @@ const willCombine = computed(() => options.value.combine && !!combineTarget.valu
           <li
             v-for="c in combined"
             :key="c.id"
-            class="border border-ink bg-sheet p-4"
+            class="border border-brand bg-brand-wash/50 p-4"
             data-testid="combined"
           >
             <div class="flex flex-wrap items-center justify-between gap-3">

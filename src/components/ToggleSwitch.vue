@@ -34,14 +34,14 @@ const id = useId()
         model
           ? tone === 'warn'
             ? 'border-lossy bg-lossy'
-            : 'border-ink bg-ink'
+            : 'border-brand bg-brand'
           : 'border-rule bg-wash hover:border-muted'
       "
       @click="model = !model"
     >
       <span
         class="inline-block size-4 rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.25)] transition-transform duration-200 ease-out"
-        :class="model ? 'translate-x-4.5 bg-paper' : 'translate-x-0.5 bg-sheet'"
+        :class="model ? 'translate-x-4.5 bg-on-brand' : 'translate-x-0.5 bg-sheet'"
       />
     </button>
   </div>

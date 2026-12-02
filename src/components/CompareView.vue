@@ -66,12 +66,12 @@ const layout = ref<'slider' | 'side'>('slider')
           :style="{ clipPath: `inset(0 ${100 - position}% 0 0)` }"
         />
         <div
-          class="pointer-events-none absolute inset-y-0 w-px bg-ink shadow-[0_0_0_1px_rgb(255_255_255/0.6)]"
+          class="pointer-events-none absolute inset-y-0 w-px bg-brand shadow-[0_0_0_1px_rgb(255_255_255/0.6)]"
           :style="{ left: `${position}%` }"
           aria-hidden="true"
         >
           <span
-            class="absolute top-1/2 left-1/2 flex size-7 -translate-1/2 items-center justify-center rounded-full border border-ink bg-paper text-ink shadow-[0_2px_6px_rgb(0_0_0/0.18)]"
+            class="absolute top-1/2 left-1/2 flex size-7 -translate-1/2 items-center justify-center rounded-full border border-brand bg-sheet text-brand shadow-[0_2px_6px_rgb(0_0_0/0.18)]"
           >
             <svg
               class="size-3.5"

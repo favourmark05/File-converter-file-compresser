@@ -61,9 +61,9 @@ export function previewKindForDetected(kind: string): PreviewKind | undefined {
  * request and all scripts; only inline styles and `data:` images/fonts are allowed.
  */
 export function previewDocument(bodyHtml: string, dark: boolean): string {
-  const fg = dark ? '#ecebe5' : '#141414'
-  const bg = dark ? '#191a18' : '#ffffff'
-  const muted = dark ? '#31322e' : '#e4e4de'
+  const fg = dark ? '#e8ecf3' : '#111724'
+  const bg = dark ? '#161b24' : '#ffffff'
+  const muted = dark ? '#2a3242' : '#e3e8ef'
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'">
 <style>

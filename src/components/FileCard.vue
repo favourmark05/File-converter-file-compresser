@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import type { FileItem } from '@/stores/files'
 import { formatBytes, formatPercentSaved } from '@/utils/format'
 import { saveBlob } from '@/utils/download'
+import { CATEGORY_TAG, fileCategory } from '@/utils/fileCategory'
 import CompareView from './CompareView.vue'
 import ComparePanes from './preview/ComparePanes.vue'
 
@@ -17,7 +18,7 @@ const finding = computed(() => {
     case 'queued':
       return { label: 'Queued', cls: 'text-muted' }
     case 'processing':
-      return { label: 'Processing', cls: 'text-ink' }
+      return { label: 'Processing', cls: 'text-brand' }
     case 'verified':
       return { label: 'Verified', cls: 'stamp stamp-press text-verified' }
     case 'no-gain':
@@ -31,6 +32,7 @@ const typeLabel = computed(() => {
   const kind = props.item.detected?.kind
   return kind && kind !== 'generic' ? kind.toUpperCase() : extension(props.item.name)
 })
+const category = computed(() => fileCategory(props.item.detected?.kind, props.item.name))
 const canCompare = computed(
   () => props.item.output && props.item.detected && PREVIEWABLE.has(props.item.detected.kind),
 )
@@ -60,7 +62,8 @@ function download() {
       <!-- File -->
       <div class="col-span-2 flex min-w-0 items-center gap-3 md:col-span-1">
         <span
-          class="flex size-10 shrink-0 items-center justify-center rounded-md border border-rule bg-sheet text-[0.625rem] font-bold tracking-wide text-ink-2"
+          class="flex size-10 shrink-0 items-center justify-center rounded-md border text-[0.625rem] font-bold tracking-wide"
+          :class="CATEGORY_TAG[category]"
           aria-hidden="true"
         >
           {{ typeLabel }}
@@ -83,7 +86,7 @@ function download() {
         >
           <span
             v-if="item.status === 'processing'"
-            class="size-1.5 animate-pulse rounded-full bg-ink"
+            class="size-1.5 animate-pulse rounded-full bg-brand"
             aria-hidden="true"
           />
           <svg
@@ -143,7 +146,7 @@ function download() {
         <span class="label-caps block md:sr-only">Saved</span>
         <span
           v-if="item.output"
-          class="text-base font-bold tracking-tight text-ink"
+          class="text-base font-bold tracking-tight text-brand"
           data-testid="saved"
           >−{{ formatPercentSaved(item.size, item.output.size) }}</span
         >
@@ -157,7 +160,7 @@ function download() {
       <div class="min-w-0 flex-1 basis-64">
         <div v-if="active" class="max-w-md">
           <div
-            class="h-0.5 overflow-hidden rounded-full bg-rule"
+            class="h-1 overflow-hidden rounded-full bg-brand-wash"
             role="progressbar"
             :aria-valuenow="percent"
             aria-valuemin="0"
@@ -165,7 +168,7 @@ function download() {
             :aria-label="`${item.name}: ${item.stage}`"
           >
             <div
-              class="h-full rounded-full bg-ink transition-[width] duration-300 ease-out"
+              class="h-full rounded-full bg-brand transition-[width] duration-300 ease-out"
               :style="{ width: `${Math.max(2, item.progress * 100)}%` }"
             />
           </div>
