@@ -7,7 +7,10 @@ const id = useId()
 </script>
 
 <template>
-  <div class="flex items-start justify-between gap-4" :class="{ 'opacity-50': disabled }">
+  <div
+    class="flex items-start justify-between gap-4 transition-opacity duration-150"
+    :class="{ 'opacity-50': disabled }"
+  >
     <div class="min-w-0">
       <label
         :for="id"
@@ -15,11 +18,7 @@ const id = useId()
         :class="disabled ? 'cursor-not-allowed' : 'cursor-pointer'"
         >{{ label }}</label
       >
-      <p
-        v-if="description"
-        :id="`${id}-desc`"
-        class="mt-0.5 text-xs text-slate-600 dark:text-slate-400"
-      >
+      <p v-if="description" :id="`${id}-desc`" class="mt-0.5 text-xs leading-relaxed text-muted">
         {{ description }}
       </p>
     </div>
@@ -30,19 +29,19 @@ const id = useId()
       :aria-checked="model"
       :aria-describedby="description ? `${id}-desc` : undefined"
       :disabled="disabled"
-      class="relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:cursor-not-allowed"
+      class="relative mt-0.5 inline-flex h-5.5 w-9.5 shrink-0 items-center rounded-full border transition-colors duration-200 ease-out disabled:cursor-not-allowed"
       :class="
         model
           ? tone === 'warn'
-            ? 'bg-amber-600'
-            : 'bg-brand-700 dark:bg-brand-500'
-          : 'bg-slate-300 dark:bg-slate-600'
+            ? 'border-lossy bg-lossy'
+            : 'border-ink bg-ink'
+          : 'border-rule bg-wash hover:border-muted'
       "
       @click="model = !model"
     >
       <span
-        class="inline-block size-5 rounded-full bg-white shadow transition-transform"
-        :class="model ? 'translate-x-5.5' : 'translate-x-0.5'"
+        class="inline-block size-4 rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.25)] transition-transform duration-200 ease-out"
+        :class="model ? 'translate-x-4.5 bg-paper' : 'translate-x-0.5 bg-sheet'"
       />
     </button>
   </div>

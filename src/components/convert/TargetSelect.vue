@@ -23,15 +23,15 @@ const groups = computed(() => {
 </script>
 
 <template>
-  <div class="flex items-center gap-2">
-    <label :for="id" class="text-sm whitespace-nowrap text-slate-600 dark:text-slate-400">{{
+  <div class="flex min-w-0 items-center gap-2.5">
+    <label :for="id" class="text-sm whitespace-nowrap text-muted">{{
       label ?? 'Convert to'
     }}</label>
     <select
       :id="id"
       v-model="model"
       :disabled="disabled"
-      class="min-w-0 rounded-lg border border-slate-300 bg-white py-1.5 pr-8 pl-2.5 text-sm font-medium disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800"
+      class="select-field"
       data-testid="target-select"
     >
       <option v-if="placeholder" :value="undefined" disabled>{{ placeholder }}</option>

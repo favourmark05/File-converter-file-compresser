@@ -21,38 +21,33 @@ const selected = defineModel<number>('selected', { default: 0 })
 
 <template>
   <div class="grid gap-3 lg:grid-cols-2" data-testid="compare-panes">
-    <figure
-      class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700"
-    >
+    <figure class="flex min-w-0 flex-col overflow-hidden border border-rule">
       <figcaption
-        class="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800/60"
+        class="flex items-center justify-between gap-2 border-b border-rule bg-wash px-3 py-2 text-xs"
       >
         <span class="min-w-0 truncate"
-          ><span class="font-semibold">Original</span> · {{ before.name }}</span
+          ><span class="font-semibold uppercase tracking-[0.08em] text-[0.6875rem]">Original</span>
+          · {{ before.name }}</span
         >
-        <span class="shrink-0 tabular-nums text-slate-600 dark:text-slate-400">{{
-          formatBytes(before.blob.size)
-        }}</span>
+        <span class="shrink-0 tabular-nums text-muted">{{ formatBytes(before.blob.size) }}</span>
       </figcaption>
       <div class="h-[28rem] min-h-0">
         <FilePreview :blob="before.blob" :kind="before.kind" :label="`Original: ${before.name}`" />
       </div>
     </figure>
 
-    <figure
-      class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-brand-300 dark:border-brand-700"
-    >
+    <figure class="flex min-w-0 flex-col overflow-hidden border border-ink">
       <figcaption
-        class="flex items-center justify-between gap-2 border-b border-slate-200 bg-brand-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-brand-900/20"
+        class="flex items-center justify-between gap-2 border-b border-rule bg-sheet px-3 py-2 text-xs"
       >
         <span class="flex min-w-0 items-center gap-1.5">
-          <span class="font-semibold">Result</span>
+          <span class="font-semibold uppercase tracking-[0.08em] text-[0.6875rem]">Result</span>
           <template v-if="after">
             <span aria-hidden="true">·</span>
             <select
               v-if="choices && choices.length > 1"
               v-model.number="selected"
-              class="min-w-0 truncate rounded border border-slate-300 bg-white py-0.5 pr-6 pl-1 text-xs dark:border-slate-600 dark:bg-slate-800"
+              class="select-field min-h-0 truncate py-0.5 pr-7 pl-2 text-xs sm:min-h-0"
               aria-label="Choose output file"
               data-testid="compare-output"
             >
@@ -61,7 +56,7 @@ const selected = defineModel<number>('selected', { default: 0 })
             <span v-else class="truncate">{{ after.name }}</span>
           </template>
         </span>
-        <span v-if="after" class="shrink-0 tabular-nums text-slate-600 dark:text-slate-400">{{
+        <span v-if="after" class="shrink-0 tabular-nums text-muted">{{
           formatBytes(after.blob.size)
         }}</span>
       </figcaption>
@@ -74,7 +69,7 @@ const selected = defineModel<number>('selected', { default: 0 })
         />
         <p
           v-else
-          class="flex h-full items-center justify-center p-6 text-center text-sm text-slate-600 dark:text-slate-400"
+          class="flex h-full items-center justify-center p-6 text-center text-sm text-muted"
         >
           {{ emptyText ?? 'Convert the file to see the result here.' }}
         </p>

@@ -106,13 +106,13 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="flex h-full flex-col">
-    <div ref="container" class="min-h-0 flex-1 overflow-auto bg-slate-100 p-3 dark:bg-slate-950">
-      <p v-if="error" class="p-4 text-sm text-slate-600 dark:text-slate-400">{{ error }}</p>
-      <p v-else-if="loading" class="p-4 text-sm text-slate-600 dark:text-slate-400">Rendering…</p>
+    <div ref="container" class="min-h-0 flex-1 overflow-auto bg-wash p-3">
+      <p v-if="error" class="p-4 text-sm text-muted">{{ error }}</p>
+      <p v-else-if="loading" class="p-4 text-sm text-muted">Rendering…</p>
       <canvas
         v-show="!error && !loading"
         ref="canvas"
-        class="mx-auto block w-full shadow-md"
+        class="mx-auto block w-full shadow-[0_2px_10px_rgb(0_0_0/0.12)]"
         role="img"
         :aria-label="`${label}, page ${page} of ${pages}`"
         data-testid="pdf-canvas"
@@ -120,26 +120,48 @@ onBeforeUnmount(() => {
     </div>
     <div
       v-if="pages > 1"
-      class="flex items-center justify-center gap-2 border-t border-slate-200 py-1.5 text-xs dark:border-slate-700"
+      class="flex items-center justify-center gap-2 border-t border-rule py-1.5 text-xs"
     >
       <button
         type="button"
-        class="btn-ghost px-2 py-1"
+        class="btn-ghost size-9 px-0 sm:size-8 sm:min-h-8"
         :disabled="page <= 1"
         aria-label="Previous page"
         @click="page--"
       >
-        ‹
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m15 6-6 6 6 6" />
+        </svg>
       </button>
       <span class="tabular-nums" data-testid="pdf-page">Page {{ page }} of {{ pages }}</span>
       <button
         type="button"
-        class="btn-ghost px-2 py-1"
+        class="btn-ghost size-9 px-0 sm:size-8 sm:min-h-8"
         :disabled="page >= pages"
         aria-label="Next page"
         @click="page++"
       >
-        ›
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m9 6 6 6-6 6" />
+        </svg>
       </button>
     </div>
   </div>

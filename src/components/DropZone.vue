@@ -1,25 +1,36 @@
 <script setup lang="ts">
-import { ref, useId } from 'vue'
+import { onBeforeUnmount, ref, useId } from 'vue'
 import { MAX_FILE_SIZE } from '@/types'
 import { formatBytes } from '@/utils/format'
 
-const props = defineProps<{ hint?: string }>()
+const props = withDefaults(defineProps<{ hint?: string; verb?: string }>(), { verb: 'compress' })
 const emit = defineEmits<{ files: [files: File[]] }>()
 const hintId = useId()
 const input = ref<HTMLInputElement>()
 const dragging = ref(false)
+const dragCount = ref(0)
+const added = ref('')
 let depth = 0
+let addedTimer: ReturnType<typeof setTimeout> | undefined
+
+function accept(files: File[]) {
+  if (!files.length) return
+  emit('files', files)
+  added.value = `${files.length} file${files.length === 1 ? '' : 's'} added`
+  clearTimeout(addedTimer)
+  addedTimer = setTimeout(() => (added.value = ''), 2600)
+}
 
 function onDrop(e: DragEvent) {
   depth = 0
   dragging.value = false
-  const files = Array.from(e.dataTransfer?.files ?? [])
-  if (files.length) emit('files', files)
+  accept(Array.from(e.dataTransfer?.files ?? []))
 }
 
-function onEnter() {
+function onEnter(e: DragEvent) {
   depth++
   dragging.value = true
+  dragCount.value = Array.from(e.dataTransfer?.items ?? []).filter((i) => i.kind === 'file').length
 }
 
 function onLeave() {
@@ -28,27 +39,28 @@ function onLeave() {
 }
 
 function onPick() {
-  const files = Array.from(input.value?.files ?? [])
-  if (files.length) emit('files', files)
+  accept(Array.from(input.value?.files ?? []))
   if (input.value) input.value.value = ''
 }
 
 function open() {
   input.value?.click()
 }
+
+onBeforeUnmount(() => clearTimeout(addedTimer))
 </script>
 
 <template>
   <div
-    class="group relative flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-6 py-12 text-center transition-colors"
+    class="group relative flex cursor-pointer flex-col gap-5 rounded-md border px-5 py-7 transition-[background-color,border-color,box-shadow] duration-200 ease-out sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-9"
     :class="
       dragging
-        ? 'border-brand-600 bg-brand-50 dark:border-brand-400 dark:bg-brand-800/20'
-        : 'border-slate-300 bg-white hover:border-brand-600 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-brand-400'
+        ? 'border-ink bg-wash shadow-[inset_0_0_0_1px_var(--ink)]'
+        : 'border-ink bg-sheet hover:bg-wash/60'
     "
     role="button"
     tabindex="0"
-    aria-label="Add files: drop files here or press Enter to browse"
+    :aria-label="`Add files to ${props.verb}: drop files here or press Enter to browse`"
     :aria-describedby="hintId"
     data-testid="dropzone"
     @click="open"
@@ -59,33 +71,69 @@ function open() {
     @dragleave.prevent="onLeave"
     @drop.prevent="onDrop"
   >
-    <div
-      class="rounded-full bg-brand-100 p-3 text-brand-700 dark:bg-brand-800/40 dark:text-brand-400"
-    >
-      <svg
-        class="size-7"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
+    <div class="flex items-start gap-4">
+      <span
+        class="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-md border transition-[transform,color,border-color] duration-200 ease-out"
+        :class="
+          dragging
+            ? '-translate-y-0.5 border-ink text-ink'
+            : 'border-rule text-ink group-hover:-translate-y-0.5'
+        "
         aria-hidden="true"
       >
-        <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" />
-      </svg>
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 15V4m0 0L8 8m4-4 4 4" />
+          <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+        </svg>
+      </span>
+      <div class="min-w-0">
+        <p class="text-base font-semibold sm:text-[1.0625rem]">
+          <template v-if="dragging">
+            Release to add {{ dragCount > 1 ? `${dragCount} files` : 'the file' }}
+          </template>
+          <template v-else>Drop files to {{ props.verb }}</template>
+        </p>
+        <p :id="hintId" class="mt-1 text-sm leading-relaxed text-muted">
+          <template v-if="props.hint">{{ props.hint }}</template>
+          <template v-else>
+            PNG, JPEG, WebP, GIF, SVG, PDF. Any other file is GZIP-compressed. Up to
+            {{ formatBytes(MAX_FILE_SIZE, 0) }} per file.
+          </template>
+        </p>
+      </div>
     </div>
-    <div>
-      <p class="text-base font-semibold">
-        {{ dragging ? 'Drop to optimize' : 'Drop files here or click to browse' }}
-      </p>
-      <p :id="hintId" class="mt-1 text-sm text-slate-600 dark:text-slate-400">
-        <template v-if="props.hint">{{ props.hint }}</template>
-        <template v-else>
-          PNG, JPEG, WebP, GIF, SVG, PDF – any other file is GZIP-compressed. Up to
-          {{ formatBytes(MAX_FILE_SIZE, 0) }} per file.
-        </template>
-      </p>
+    <div class="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end sm:gap-1.5">
+      <span class="btn-primary pointer-events-none" aria-hidden="true">Choose files</span>
+      <Transition name="fade">
+        <span
+          v-if="added"
+          class="flex items-center gap-1 text-xs font-semibold text-muted"
+          aria-hidden="true"
+        >
+          <svg
+            class="size-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 12 5 5L20 7" />
+          </svg>
+          {{ added }}
+        </span>
+      </Transition>
     </div>
+    <p class="sr-only" aria-live="polite">{{ added }}</p>
     <input
       ref="input"
       type="file"

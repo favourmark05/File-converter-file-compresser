@@ -59,10 +59,8 @@ const cellText = (v: unknown) => (v === null || v === undefined ? '' : String(v)
       <img :src="imageUrl" :alt="label" class="max-h-full max-w-full object-contain" />
     </div>
 
-    <p v-else-if="error" class="p-4 text-sm text-slate-600 dark:text-slate-400">{{ error }}</p>
-    <p v-else-if="loading || !content" class="p-4 text-sm text-slate-600 dark:text-slate-400">
-      Loading preview…
-    </p>
+    <p v-else-if="error" class="p-4 text-sm text-muted">{{ error }}</p>
+    <p v-else-if="loading || !content" class="p-4 text-sm text-muted">Loading preview…</p>
 
     <template v-else-if="content.type === 'html'">
       <iframe
@@ -70,12 +68,9 @@ const cellText = (v: unknown) => (v === null || v === undefined ? '' : String(v)
         sandbox=""
         referrerpolicy="no-referrer"
         :title="label"
-        class="min-h-0 w-full flex-1 bg-white dark:bg-slate-900"
+        class="min-h-0 w-full flex-1 bg-sheet"
       />
-      <p
-        v-if="content.note"
-        class="border-t border-slate-200 px-3 py-1.5 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-400"
-      >
+      <p v-if="content.note" class="border-t border-rule px-3 py-1.5 text-xs text-muted">
         {{ content.note }}
       </p>
     </template>
@@ -84,10 +79,7 @@ const cellText = (v: unknown) => (v === null || v === undefined ? '' : String(v)
       <pre
         class="min-h-0 flex-1 overflow-auto p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap"
         >{{ content.text }}</pre>
-      <p
-        v-if="content.truncated"
-        class="border-t border-slate-200 px-3 py-1.5 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-400"
-      >
+      <p v-if="content.truncated" class="border-t border-rule px-3 py-1.5 text-xs text-muted">
         Showing the start of the file.
       </p>
     </template>
@@ -95,7 +87,7 @@ const cellText = (v: unknown) => (v === null || v === undefined ? '' : String(v)
     <template v-else-if="content.type === 'table'">
       <div
         v-if="content.sheets.length > 1"
-        class="flex gap-1 overflow-x-auto border-b border-slate-200 p-1.5 dark:border-slate-700"
+        class="flex gap-1 overflow-x-auto border-b border-rule p-1.5"
         role="tablist"
         aria-label="Sheets"
       >
@@ -105,7 +97,7 @@ const cellText = (v: unknown) => (v === null || v === undefined ? '' : String(v)
           type="button"
           role="tab"
           :aria-selected="i === sheetIndex"
-          class="rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap aria-selected:bg-slate-200 dark:aria-selected:bg-slate-700"
+          class="rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap text-muted aria-selected:bg-sheet aria-selected:text-ink aria-selected:shadow-[0_1px_2px_rgb(0_0_0/0.08)]"
           @click="sheetIndex = i"
         >
           {{ s.name }}
@@ -117,16 +109,12 @@ const cellText = (v: unknown) => (v === null || v === undefined ? '' : String(v)
             <tr
               v-for="(row, r) in sheet.rows"
               :key="r"
-              :class="
-                sheet.header && r === 0
-                  ? 'sticky top-0 bg-slate-100 font-semibold dark:bg-slate-800'
-                  : ''
-              "
+              :class="sheet.header && r === 0 ? 'sticky top-0 bg-wash font-semibold' : ''"
             >
               <td
                 v-for="(cell, c) in row"
                 :key="c"
-                class="border border-slate-200 px-2 py-1 whitespace-nowrap tabular-nums dark:border-slate-700"
+                class="border border-rule px-2 py-1 whitespace-nowrap tabular-nums"
               >
                 {{ cellText(cell) }}
               </td>
@@ -134,10 +122,7 @@ const cellText = (v: unknown) => (v === null || v === undefined ? '' : String(v)
           </tbody>
         </table>
       </div>
-      <p
-        v-if="content.truncated"
-        class="border-t border-slate-200 px-3 py-1.5 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-400"
-      >
+      <p v-if="content.truncated" class="border-t border-rule px-3 py-1.5 text-xs text-muted">
         Showing the first rows and columns.
       </p>
     </template>
