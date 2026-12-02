@@ -12,6 +12,7 @@ function setMode(m: Mode) {
   mode.value = m
   history.replaceState(null, '', m === 'convert' ? '#convert' : location.pathname + location.search)
 }
+const year = new Date().getFullYear()
 const onHash = () => (mode.value = modeFromHash())
 onMounted(() => window.addEventListener('hashchange', onHash))
 onBeforeUnmount(() => window.removeEventListener('hashchange', onHash))
@@ -65,6 +66,21 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHash))
     >
       <p>Everything runs in your browser. Files never leave your device.</p>
       <p>Compression is lossless by default and verified before download.</p>
+    </div>
+    <div class="border-t border-rule">
+      <p
+        class="mx-auto max-w-360 px-4 py-4 text-xs text-muted sm:px-6 lg:px-10"
+        data-testid="copyright"
+      >
+        © {{ year }}
+        <a
+          href="https://mfonidomark.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-brand underline decoration-brand-tint underline-offset-3 transition-colors hover:decoration-brand"
+          >Mfonido Mark</a
+        >. All rights reserved.
+      </p>
     </div>
   </footer>
 </template>
