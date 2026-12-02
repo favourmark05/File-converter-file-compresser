@@ -37,7 +37,7 @@ watch(
 <template>
   <section v-if="store.items.length" aria-labelledby="files-title">
     <div
-      class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b-2 border-ink pb-3"
+      class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b-2 border-brand pb-3"
     >
       <div class="flex items-baseline gap-3">
         <h2 id="files-title" class="text-lg font-semibold tracking-tight">

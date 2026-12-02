@@ -27,41 +27,71 @@
 }
 
 /*
- * The report sheet: paper, iron ink, one-pixel rules. Stamp green is reserved for verified
- * findings, ochre for lossy labels, brick for failures. Dark is the same sheet on a lightbox.
+ * The certificate: cool form paper, white sheets, iron ink and one-pixel rules, under a Prussian
+ * blue letterhead. Blue carries structure and action; stamp green is reserved for verified
+ * findings, ochre for lossy labels, brick for failures. File categories get muted tints.
+ * Dark is the same certificate on a lightbox.
  */
 :root {
-  --paper: #fbfbf9;
+  --paper: #f4f6f9;
   --sheet: #ffffff;
-  --wash: #f2f2ed;
-  --ink: #141414;
-  --ink-2: #3a3a37;
-  --muted: #5f5f5a;
-  --rule: #dcdcd6;
+  --wash: #eaeef4;
+  --ink: #111724;
+  --ink-2: #343c4b;
+  --muted: #576072;
+  --rule: #d6dce6;
+  --brand: #1f3f78;
+  --brand-strong: #17305d;
+  --brand-wash: #e4ebf7;
+  --brand-tint: #c3d1ea;
+  --on-brand: #f6f8fb;
+  --band: #1f3f78;
+  --on-band: #f6f8fb;
+  --on-band-muted: #b9c6df;
   --verified: #1d6b46;
   --verified-wash: #e5efe8;
   --lossy: #855000;
   --lossy-wash: #f6ecd9;
   --fail: #a3311f;
   --fail-wash: #f8e6e1;
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  --cat-image: #6b3fa3;
+  --cat-image-wash: #efe8f9;
+  --cat-doc: #0d6774;
+  --cat-doc-wash: #def0f2;
+  --cat-data: #9a2d68;
+  --cat-data-wash: #f8e5ef;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111724' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 .dark {
-  --paper: #121311;
-  --sheet: #191a18;
-  --wash: #20211e;
-  --ink: #ecebe5;
-  --ink-2: #cfcec7;
-  --muted: #a09f97;
-  --rule: #31322e;
+  --paper: #0f131a;
+  --sheet: #161b24;
+  --wash: #1c2230;
+  --ink: #e8ecf3;
+  --ink-2: #c6cdd9;
+  --muted: #9aa3b4;
+  --rule: #2a3242;
+  --brand: #93b3ee;
+  --brand-strong: #adc6f3;
+  --brand-wash: #17223a;
+  --brand-tint: #2c3d61;
+  --on-brand: #0f131a;
+  --band: #172a4d;
+  --on-band: #eef2f8;
+  --on-band-muted: #a3b5d6;
   --verified: #7ccb9f;
   --verified-wash: #15271d;
   --lossy: #e3b366;
   --lossy-wash: #2a2213;
   --fail: #f2917f;
   --fail-wash: #2d1813;
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecebe5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  --cat-image: #c9a9f3;
+  --cat-image-wash: #241b36;
+  --cat-doc: #82d1dc;
+  --cat-doc-wash: #0f2a2f;
+  --cat-data: #f09dc6;
+  --cat-data-wash: #2f1725;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8ecf3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -75,6 +105,20 @@
   --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-rule: var(--rule);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-wash: var(--brand-wash);
+  --color-brand-tint: var(--brand-tint);
+  --color-on-brand: var(--on-brand);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-on-band-muted: var(--on-band-muted);
+  --color-cat-image: var(--cat-image);
+  --color-cat-image-wash: var(--cat-image-wash);
+  --color-cat-doc: var(--cat-doc);
+  --color-cat-doc-wash: var(--cat-doc-wash);
+  --color-cat-data: var(--cat-data);
+  --color-cat-data-wash: var(--cat-data-wash);
   --color-verified: var(--verified);
   --color-verified-wash: var(--verified-wash);
   --color-lossy: var(--lossy);
@@ -93,22 +137,20 @@
     -webkit-tap-highlight-color: transparent;
   }
   ::selection {
-    background: color-mix(in oklab, var(--verified) 28%, transparent);
+    background: color-mix(in oklab, var(--brand) 26%, transparent);
     color: var(--ink);
   }
   :focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--brand);
     outline-offset: 2px;
   }
   a {
     text-underline-offset: 3px;
   }
-  input[type='range'] {
-    accent-color: var(--ink);
-  }
+  input[type='range'],
   input[type='checkbox'],
   input[type='radio'] {
-    accent-color: var(--ink);
+    accent-color: var(--brand);
   }
 }
 
@@ -124,24 +166,24 @@
 
 /* A section opens with a 2px ink rule. */
 @utility section-rule {
-  @apply border-t-2 border-ink pt-3.5;
+  @apply border-t-2 border-brand pt-3.5;
 }
 
 @utility btn {
   @apply inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-3.5 text-sm font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform] duration-150 ease-out select-none active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45 disabled:active:translate-y-0 sm:min-h-9;
 }
 @utility btn-primary {
-  @apply btn bg-ink text-paper hover:bg-ink-2;
+  @apply btn bg-brand text-on-brand hover:bg-brand-strong;
 }
 @utility btn-ghost {
-  @apply btn text-ink hover:bg-wash;
+  @apply btn text-ink hover:bg-brand-wash hover:text-brand;
 }
 @utility btn-outline {
-  @apply btn border border-rule bg-sheet text-ink hover:border-ink;
+  @apply btn border border-brand-tint bg-sheet text-brand hover:border-brand hover:bg-brand-wash;
 }
 
 @utility select-field {
-  @apply min-h-10 min-w-0 appearance-none rounded-md border border-rule bg-sheet py-1.5 pr-9 pl-3 text-sm font-medium text-ink transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-9;
+  @apply min-h-10 min-w-0 appearance-none rounded-md border border-rule bg-sheet py-1.5 pr-9 pl-3 text-sm font-medium text-ink transition-colors hover:border-brand disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-9;
   background-image: var(--chevron);
   background-repeat: no-repeat;
   background-position: right 0.6rem center;

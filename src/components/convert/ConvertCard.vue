@@ -5,6 +5,7 @@ import { useConvertStore, type ConvertItem } from '@/stores/convert'
 import { targetsFor } from '@/converters/formats'
 import { formatBytes } from '@/utils/format'
 import { buildZip, saveBlob } from '@/utils/download'
+import { CATEGORY_TAG, fileCategory } from '@/utils/fileCategory'
 import FidelityBadge from './FidelityBadge.vue'
 import TargetSelect from './TargetSelect.vue'
 import ComparePanes from '../preview/ComparePanes.vue'
@@ -53,6 +54,8 @@ const typeLabel = computed(() => {
   return dot > 0 ? props.item.name.slice(dot + 1, dot + 5).toUpperCase() : 'FILE'
 })
 
+const category = computed(() => fileCategory(props.item.source?.kind, props.item.name))
+
 async function downloadAll() {
   zipping.value = true
   try {
@@ -69,7 +72,8 @@ async function downloadAll() {
   <li class="border-b border-rule py-5" data-testid="convert-card" :data-status="item.status">
     <div class="flex items-center gap-3">
       <span
-        class="flex size-10 shrink-0 items-center justify-center rounded-md border border-rule bg-sheet text-[0.625rem] font-bold tracking-wide text-ink-2"
+        class="flex size-10 shrink-0 items-center justify-center rounded-md border text-[0.625rem] font-bold tracking-wide"
+        :class="CATEGORY_TAG[category]"
         aria-hidden="true"
       >
         {{ typeLabel }}
@@ -109,8 +113,8 @@ async function downloadAll() {
 
     <div class="md:pl-13">
       <div v-if="item.status === 'detecting'" class="mt-3 max-w-md">
-        <div class="h-0.5 overflow-hidden rounded-full bg-rule" aria-hidden="true">
-          <div class="sweep h-full w-2/5 rounded-full bg-ink/60" />
+        <div class="h-1 overflow-hidden rounded-full bg-brand-wash" aria-hidden="true">
+          <div class="sweep h-full w-2/5 rounded-full bg-brand/70" />
         </div>
         <p class="mt-1.5 text-xs text-muted">Detecting file type…</p>
       </div>
@@ -161,7 +165,7 @@ async function downloadAll() {
 
         <div v-if="item.status === 'converting'" class="mt-3 max-w-md">
           <div
-            class="h-0.5 overflow-hidden rounded-full bg-rule"
+            class="h-1 overflow-hidden rounded-full bg-brand-wash"
             role="progressbar"
             :aria-valuenow="Math.round(item.progress * 100)"
             aria-valuemin="0"
@@ -169,7 +173,7 @@ async function downloadAll() {
             :aria-label="`${item.name}: ${item.stage}`"
           >
             <div
-              class="h-full rounded-full bg-ink transition-[width] duration-300 ease-out"
+              class="h-full rounded-full bg-brand transition-[width] duration-300 ease-out"
               :style="{ width: `${Math.max(2, item.progress * 100)}%` }"
             />
           </div>

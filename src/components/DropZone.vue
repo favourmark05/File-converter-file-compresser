@@ -55,8 +55,8 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
     class="group relative flex cursor-pointer flex-col gap-5 rounded-md border px-5 py-7 transition-[background-color,border-color,box-shadow] duration-200 ease-out sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-9"
     :class="
       dragging
-        ? 'border-ink bg-wash shadow-[inset_0_0_0_1px_var(--ink)]'
-        : 'border-ink bg-sheet hover:bg-wash/60'
+        ? 'border-brand bg-brand-wash shadow-[inset_0_0_0_1px_var(--brand)]'
+        : 'border-brand/60 bg-sheet shadow-[0_1px_2px_rgb(15_25_45/0.04),0_8px_24px_-16px_rgb(31_63_120/0.35)] hover:border-brand hover:bg-brand-wash/40'
     "
     role="button"
     tabindex="0"
@@ -76,8 +76,8 @@ onBeforeUnmount(() => clearTimeout(addedTimer))
         class="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-md border transition-[transform,color,border-color] duration-200 ease-out"
         :class="
           dragging
-            ? '-translate-y-0.5 border-ink text-ink'
-            : 'border-rule text-ink group-hover:-translate-y-0.5'
+            ? '-translate-y-0.5 border-brand bg-brand text-on-brand'
+            : 'border-brand bg-brand text-on-brand group-hover:-translate-y-0.5'
         "
         aria-hidden="true"
       >

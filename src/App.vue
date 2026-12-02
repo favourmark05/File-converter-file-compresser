@@ -59,7 +59,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', onHash))
       </Transition>
     </div>
   </main>
-  <footer class="border-t border-rule">
+  <footer class="border-t border-rule bg-sheet">
     <div
       class="mx-auto flex max-w-360 flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between sm:px-6 lg:px-10"
     >

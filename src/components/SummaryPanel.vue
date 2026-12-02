@@ -30,11 +30,15 @@ async function downloadAll() {
 </script>
 
 <template>
-  <section class="section-rule" aria-labelledby="summary-title" data-testid="summary">
-    <h2 id="summary-title" class="label-caps">Total saved</h2>
+  <section
+    class="border-t-2 border-brand bg-brand-wash px-5 pt-4 pb-5"
+    aria-labelledby="summary-title"
+    data-testid="summary"
+  >
+    <h2 id="summary-title" class="label-caps text-brand">Total saved</h2>
     <p
       class="mt-2 text-[2.75rem] leading-none font-semibold tracking-[-0.035em] nums"
-      :class="store.totals.saved > 0 ? 'text-ink' : 'text-muted'"
+      :class="store.totals.saved > 0 ? 'text-brand' : 'text-muted'"
       data-testid="total-saved"
     >
       {{ formatBytes(store.totals.saved) }}
@@ -42,22 +46,22 @@ async function downloadAll() {
 
     <div
       v-if="store.totals.count"
-      class="mt-5 h-1 overflow-hidden rounded-full bg-rule"
+      class="mt-5 h-1.5 overflow-hidden rounded-full bg-brand-tint"
       role="img"
       :aria-label="`${((1 - ratio) * 100).toFixed(1)}% saved overall`"
     >
       <div
-        class="h-full rounded-full bg-ink transition-[width] duration-500 ease-out"
+        class="h-full rounded-full bg-brand transition-[width] duration-500 ease-out"
         :style="{ width: `${(1 - ratio) * 100}%` }"
       />
     </div>
 
     <dl class="mt-4 text-sm nums">
-      <div class="flex justify-between border-b border-rule py-2">
+      <div class="flex justify-between border-b border-brand-tint py-2">
         <dt class="text-muted">Original</dt>
         <dd>{{ formatBytes(store.totals.original) }}</dd>
       </div>
-      <div class="flex justify-between border-b border-rule py-2">
+      <div class="flex justify-between border-b border-brand-tint py-2">
         <dt class="text-muted">Optimized</dt>
         <dd class="font-semibold">{{ formatBytes(store.totals.optimized) }}</dd>
       </div>

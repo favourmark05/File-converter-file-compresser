@@ -36,7 +36,7 @@ const selected = defineModel<number>('selected', { default: 0 })
       </div>
     </figure>
 
-    <figure class="flex min-w-0 flex-col overflow-hidden border border-ink">
+    <figure class="flex min-w-0 flex-col overflow-hidden border border-brand">
       <figcaption
         class="flex items-center justify-between gap-2 border-b border-rule bg-sheet px-3 py-2 text-xs"
       >
