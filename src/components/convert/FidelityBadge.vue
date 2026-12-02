@@ -7,27 +7,18 @@ const props = defineProps<{ level: Fidelity }>()
 const info = computed(() => {
   switch (props.level) {
     case 'exact':
-      return {
-        label: 'Exact',
-        cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200',
-      }
+      return { label: 'Exact', cls: 'border-ink/40 bg-sheet text-ink' }
     case 'high':
-      return {
-        label: 'High quality',
-        cls: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200',
-      }
+      return { label: 'High quality', cls: 'border-rule bg-wash text-ink-2' }
     default:
-      return {
-        label: 'Approximate layout',
-        cls: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200',
-      }
+      return { label: 'Approximate layout', cls: 'border-lossy/45 bg-lossy-wash text-lossy' }
   }
 })
 </script>
 
 <template>
   <span
-    class="inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium"
+    class="inline-flex shrink-0 items-center rounded-[3px] border px-1.5 py-0.5 text-[0.6875rem] leading-4 font-bold tracking-[0.06em] whitespace-nowrap uppercase"
     :class="info.cls"
     data-testid="fidelity"
   >

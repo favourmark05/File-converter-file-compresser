@@ -30,48 +30,46 @@ async function downloadAll() {
 </script>
 
 <template>
-  <section class="card p-5" aria-labelledby="summary-title" data-testid="summary">
-    <h2 id="summary-title" class="text-base font-semibold">Summary</h2>
-    <dl class="mt-4 grid grid-cols-3 gap-3 text-center">
-      <div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-        <dt class="text-xs text-slate-600 dark:text-slate-400">Original</dt>
-        <dd class="mt-1 text-sm font-semibold tabular-nums">
-          {{ formatBytes(store.totals.original) }}
-        </dd>
-      </div>
-      <div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-        <dt class="text-xs text-slate-600 dark:text-slate-400">Optimized</dt>
-        <dd class="mt-1 text-sm font-semibold tabular-nums">
-          {{ formatBytes(store.totals.optimized) }}
-        </dd>
-      </div>
-      <div class="rounded-xl bg-brand-50 p-3 dark:bg-brand-800/25">
-        <dt class="text-xs text-brand-800 dark:text-brand-100">Saved</dt>
-        <dd
-          class="mt-1 text-sm font-semibold text-brand-800 tabular-nums dark:text-brand-100"
-          data-testid="total-saved"
-        >
-          {{ formatBytes(store.totals.saved) }}
-        </dd>
-      </div>
-    </dl>
+  <section class="section-rule" aria-labelledby="summary-title" data-testid="summary">
+    <h2 id="summary-title" class="label-caps">Total saved</h2>
+    <p
+      class="mt-2 text-[2.75rem] leading-none font-semibold tracking-[-0.035em] nums"
+      :class="store.totals.saved > 0 ? 'text-ink' : 'text-muted'"
+      data-testid="total-saved"
+    >
+      {{ formatBytes(store.totals.saved) }}
+    </p>
+
     <div
-      class="mt-4 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"
+      v-if="store.totals.count"
+      class="mt-5 h-1 overflow-hidden rounded-full bg-rule"
       role="img"
-      :aria-label="`Optimized size is ${(ratio * 100).toFixed(1)}% of the original`"
+      :aria-label="`${((1 - ratio) * 100).toFixed(1)}% saved overall`"
     >
       <div
-        class="h-full rounded-full bg-brand-600 transition-all duration-500 dark:bg-brand-400"
-        :style="{ width: `${ratio * 100}%` }"
+        class="h-full rounded-full bg-ink transition-[width] duration-500 ease-out"
+        :style="{ width: `${(1 - ratio) * 100}%` }"
       />
     </div>
-    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">
+
+    <dl class="mt-4 text-sm nums">
+      <div class="flex justify-between border-b border-rule py-2">
+        <dt class="text-muted">Original</dt>
+        <dd>{{ formatBytes(store.totals.original) }}</dd>
+      </div>
+      <div class="flex justify-between border-b border-rule py-2">
+        <dt class="text-muted">Optimized</dt>
+        <dd class="font-semibold">{{ formatBytes(store.totals.optimized) }}</dd>
+      </div>
+    </dl>
+    <p class="mt-2.5 text-xs text-muted">
       {{ store.totals.count }} file{{ store.totals.count === 1 ? '' : 's' }} done ·
       {{ formatPercentSaved(store.totals.original, store.totals.optimized) }} smaller overall
     </p>
+
     <button
       type="button"
-      class="btn-primary mt-4 w-full py-2"
+      class="btn-primary mt-5 w-full sm:min-h-11"
       :disabled="!store.hasResults || zipping || store.busy"
       data-testid="download-all"
       @click="downloadAll"
@@ -82,16 +80,14 @@ async function downloadAll() {
         fill="none"
         stroke="currentColor"
         stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
         aria-hidden="true"
       >
-        <path
-          d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
+        <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />
       </svg>
       {{ zipping ? 'Creating ZIP…' : 'Download all as ZIP' }}
     </button>
-    <p v-if="error" class="mt-2 text-xs text-red-700 dark:text-red-400" role="alert">{{ error }}</p>
+    <p v-if="error" class="mt-2 text-xs text-fail" role="alert">{{ error }}</p>
   </section>
 </template>

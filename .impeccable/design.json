@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T17:45:25+00:00",
+  "title": "Design System: SlimFile",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "primary",
+        "displayName": "Report Paper",
+        "canonical": "oklch(98.8% 0.003 106)",
+        "tonalRamp": [
+          "oklch(15% 0.001 106)",
+          "oklch(26% 0.003 106)",
+          "oklch(37% 0.003 106)",
+          "oklch(48% 0.003 106)",
+          "oklch(60% 0.003 106)",
+          "oklch(72% 0.003 106)",
+          "oklch(84% 0.003 106)",
+          "oklch(95% 0.001 106)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Iron Ink",
+        "canonical": "oklch(19.1% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(37% 0.000 90)",
+          "oklch(48% 0.000 90)",
+          "oklch(60% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "verified": {
+        "role": "secondary",
+        "displayName": "Stamp Green",
+        "canonical": "oklch(47.1% 0.096 158)",
+        "tonalRamp": [
+          "oklch(15% 0.022 158)",
+          "oklch(26% 0.074 158)",
+          "oklch(37% 0.085 158)",
+          "oklch(48% 0.095 158)",
+          "oklch(60% 0.083 158)",
+          "oklch(72% 0.070 158)",
+          "oklch(84% 0.057 158)",
+          "oklch(95% 0.016 158)"
+        ]
+      },
+      "verified-wash": {
+        "role": "secondary",
+        "displayName": "Stamp Green Wash",
+        "canonical": "oklch(94.3% 0.014 156)",
+        "tonalRamp": [
+          "oklch(15% 0.005 156)",
+          "oklch(26% 0.014 156)",
+          "oklch(37% 0.014 156)",
+          "oklch(48% 0.014 156)",
+          "oklch(60% 0.014 156)",
+          "oklch(72% 0.014 156)",
+          "oklch(84% 0.014 156)",
+          "oklch(95% 0.005 156)"
+        ]
+      },
+      "lossy": {
+        "role": "secondary",
+        "displayName": "Lossy Ochre",
+        "canonical": "oklch(48.1% 0.106 67)",
+        "tonalRamp": [
+          "oklch(15% 0.024 67)",
+          "oklch(26% 0.080 67)",
+          "oklch(37% 0.093 67)",
+          "oklch(48% 0.106 67)",
+          "oklch(60% 0.092 67)",
+          "oklch(72% 0.078 67)",
+          "oklch(84% 0.064 67)",
+          "oklch(95% 0.018 67)"
+        ]
+      },
+      "lossy-wash": {
+        "role": "secondary",
+        "displayName": "Lossy Ochre Wash",
+        "canonical": "oklch(94.6% 0.027 84)",
+        "tonalRamp": [
+          "oklch(15% 0.001 84)",
+          "oklch(26% 0.007 84)",
+          "oklch(37% 0.010 84)",
+          "oklch(48% 0.013 84)",
+          "oklch(60% 0.017 84)",
+          "oklch(72% 0.021 84)",
+          "oklch(84% 0.024 84)",
+          "oklch(95% 0.010 84)"
+        ]
+      },
+      "fail": {
+        "role": "secondary",
+        "displayName": "Brick",
+        "canonical": "oklch(48.3% 0.153 32)",
+        "tonalRamp": [
+          "oklch(15% 0.034 32)",
+          "oklch(26% 0.115 32)",
+          "oklch(37% 0.134 32)",
+          "oklch(48% 0.152 32)",
+          "oklch(60% 0.133 32)",
+          "oklch(72% 0.113 32)",
+          "oklch(84% 0.093 32)",
+          "oklch(95% 0.026 32)"
+        ]
+      },
+      "fail-wash": {
+        "role": "secondary",
+        "displayName": "Brick Wash",
+        "canonical": "oklch(93.8% 0.021 36)",
+        "tonalRamp": [
+          "oklch(15% 0.001 36)",
+          "oklch(26% 0.005 36)",
+          "oklch(37% 0.008 36)",
+          "oklch(48% 0.010 36)",
+          "oklch(60% 0.013 36)",
+          "oklch(72% 0.016 36)",
+          "oklch(84% 0.019 36)",
+          "oklch(95% 0.007 36)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(37% 0.000 90)",
+          "oklch(48% 0.000 90)",
+          "oklch(60% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "oklch(96.0% 0.007 107)",
+        "tonalRamp": [
+          "oklch(15% 0.002 107)",
+          "oklch(26% 0.007 107)",
+          "oklch(37% 0.007 107)",
+          "oklch(48% 0.007 107)",
+          "oklch(60% 0.007 107)",
+          "oklch(72% 0.007 107)",
+          "oklch(84% 0.007 107)",
+          "oklch(95% 0.002 107)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "oklch(34.7% 0.005 107)",
+        "tonalRamp": [
+          "oklch(15% 0.002 107)",
+          "oklch(26% 0.005 107)",
+          "oklch(37% 0.005 107)",
+          "oklch(48% 0.005 107)",
+          "oklch(60% 0.005 107)",
+          "oklch(72% 0.005 107)",
+          "oklch(84% 0.005 107)",
+          "oklch(95% 0.002 107)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Grey",
+        "canonical": "oklch(48.4% 0.008 107)",
+        "tonalRamp": [
+          "oklch(15% 0.003 107)",
+          "oklch(26% 0.008 107)",
+          "oklch(37% 0.008 107)",
+          "oklch(48% 0.008 107)",
+          "oklch(60% 0.008 107)",
+          "oklch(72% 0.008 107)",
+          "oklch(84% 0.008 107)",
+          "oklch(95% 0.003 107)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "oklch(89.3% 0.008 107)",
+        "tonalRamp": [
+          "oklch(15% 0.003 107)",
+          "oklch(26% 0.008 107)",
+          "oklch(37% 0.008 107)",
+          "oklch(48% 0.008 107)",
+          "oklch(60% 0.008 107)",
+          "oklch(72% 0.008 107)",
+          "oklch(84% 0.008 107)",
+          "oklch(95% 0.003 107)"
+        ]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "Lightbox Ground (dark theme)"
+      },
+      "dark-sheet": {
+        "role": "neutral",
+        "displayName": "Lightbox Sheet (dark theme)"
+      },
+      "dark-wash": {
+        "role": "neutral",
+        "displayName": "Lightbox Wash (dark theme)"
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Lightbox Ink (dark theme)"
+      },
+      "dark-ink-2": {
+        "role": "neutral",
+        "displayName": "Lightbox Second Ink (dark theme)"
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Lightbox Muted (dark theme)"
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Lightbox Rule (dark theme)"
+      },
+      "dark-verified": {
+        "role": "secondary",
+        "displayName": "Lifted Stamp Green (dark theme)"
+      },
+      "dark-lossy": {
+        "role": "secondary",
+        "displayName": "Lifted Ochre (dark theme)"
+      },
+      "dark-fail": {
+        "role": "secondary",
+        "displayName": "Lifted Brick (dark theme)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single page heading; 1.75rem on mobile, 2.125rem from sm."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Total saved number in the rail. One per view."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Ledger titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Rail section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Names, values, form labels; lede runs 0.9375-1rem muted at 62ch."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Hints, proof lines, progress stage, footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase column labels, muted."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Uppercase stamps and badges."
+      }
+    },
+    "shadows": [
+      {
+        "name": "segment-lift",
+        "value": "0 1px 2px rgb(0 0 0 / 0.08)",
+        "purpose": "Selected segment in a segmented control or preview tab."
+      },
+      {
+        "name": "knob",
+        "value": "0 1px 2px rgb(0 0 0 / 0.25)",
+        "purpose": "Toggle thumb."
+      },
+      {
+        "name": "handle",
+        "value": "0 2px 6px rgb(0 0 0 / 0.18)",
+        "purpose": "Comparison slider grip."
+      },
+      {
+        "name": "page",
+        "value": "0 2px 10px rgb(0 0 0 / 0.12)",
+        "purpose": "Rendered PDF page in a preview."
+      },
+      {
+        "name": "drag-ink",
+        "value": "inset 0 0 0 1px var(--ink)",
+        "purpose": "Doubles the drop field's ink outline while files are dragged over it."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Vue fade (180ms), row enter (220ms) and reveal (200-220ms) transitions."
+      },
+      {
+        "name": "state",
+        "value": "150ms ease-out",
+        "purpose": "Button, select, tab colour and press changes."
+      },
+      {
+        "name": "state-slow",
+        "value": "200ms ease-out",
+        "purpose": "Tab underline, toggle, drop-field hover lift."
+      },
+      {
+        "name": "stamp-press",
+        "value": "260ms cubic-bezier(0.3, 0.7, 0.2, 1)",
+        "purpose": "Verified stamp arrival: scale 1.4 to 0.95 to 1 at -2deg. Removed under reduced motion."
+      },
+      {
+        "name": "row-leave",
+        "value": "150ms ease-in",
+        "purpose": "Row removal fade."
+      },
+      {
+        "name": "sweep",
+        "value": "1.3s cubic-bezier(0.45, 0, 0.55, 1) infinite",
+        "purpose": "Indeterminate progress when workers report no duration."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All transitions and animations collapse under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink slab for the main action in a row or rail: Choose files, Download, Download all.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11m0 0-4-4m4 4 4-4M5 20h14\"/></svg>Download</button>",
+      "css": ".ds-btn-primary{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:6px;font-size:.875rem;font-weight:600;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background-color 150ms ease-out,color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out;background:var(--ink,#141414);color:var(--paper,#fbfbf9);} .ds-btn-primary:hover{background:var(--ink-2,#3a3a37);} .ds-btn-primary:active{transform:translateY(1px);} .ds-btn-primary:focus-visible{outline:2px solid var(--ink,#141414);outline-offset:2px;}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Sheet button with a hairline that inks on hover, for secondary rail actions.",
+      "html": "<button class=\"ds-btn-outline\">Apply to all 3 files already added</button>",
+      "css": ".ds-btn-outline{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:6px;font-size:.875rem;font-weight:600;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background-color 150ms ease-out,color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out;background:var(--sheet,#fff);color:var(--ink,#141414);border-color:var(--rule,#dcdcd6);} .ds-btn-outline:hover{border-color:var(--ink,#141414);} .ds-btn-outline:active{transform:translateY(1px);} .ds-btn-outline:focus-visible{outline:2px solid var(--ink,#141414);outline-offset:2px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Bare ink text for row actions (Compare, Retry, Remove); washes on hover.",
+      "html": "<button class=\"ds-btn-ghost\">Compare</button>",
+      "css": ".ds-btn-ghost{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:6px;font-size:.875rem;font-weight:600;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background-color 150ms ease-out,color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out;background:transparent;color:var(--ink,#141414);} .ds-btn-ghost:hover{background:var(--wash,#f2f2ed);} .ds-btn-ghost:active{transform:translateY(1px);} .ds-btn-ghost:focus-visible{outline:2px solid var(--ink,#141414);outline-offset:2px;}"
+    },
+    {
+      "name": "Select Field",
+      "kind": "input",
+      "refersTo": "select-field",
+      "description": "Native select on sheet with a hairline, 6px corner and ink chevron.",
+      "html": "<select class=\"ds-select\"><option>PDF</option><option>Word (.docx)</option></select>",
+      "css": ".ds-select{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;appearance:none;min-height:40px;padding:6px 36px 6px 12px;border:1px solid var(--rule,#dcdcd6);border-radius:6px;background:var(--sheet,#fff) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E\") no-repeat right .6rem center/1rem;color:var(--ink,#141414);font-size:.875rem;font-weight:500;transition:border-color 150ms ease-out;} .ds-select:hover{border-color:var(--ink,#141414);} .ds-select:focus-visible{outline:2px solid var(--ink,#141414);outline-offset:2px;}"
+    },
+    {
+      "name": "Mode Tabs",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Header tabs: muted text that inks on hover; the selected tab grows a 2px ink underline from the centre onto the header rule.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Compress</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Convert</button></div>",
+      "css": ".ds-tabs{display:flex;gap:20px;height:60px;border-bottom:1px solid var(--ink,#141414);background:var(--paper,#fbfbf9);padding:0 16px;} .ds-tab{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;position:relative;background:none;border:0;padding:0 8px;font-size:.875rem;font-weight:600;color:var(--muted,#5f5f5a);cursor:pointer;transition:color 150ms ease-out;} .ds-tab::after{content:'';position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--ink,#141414);transform:scaleX(0);transition:transform 200ms ease-out;} .ds-tab:hover,.ds-tab[aria-selected=true]{color:var(--ink,#141414);} .ds-tab[aria-selected=true]::after{transform:scaleX(1);} .ds-tab:focus-visible{outline:2px solid var(--ink,#141414);outline-offset:-4px;}"
+    },
+    {
+      "name": "Verified Stamp",
+      "kind": "chip",
+      "refersTo": "stamp-verified",
+      "description": "The signature: a green outlined stamp pressed onto a row when its comparison passes. Green only here.",
+      "html": "<span class=\"ds-stamp ds-stamp-press\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 5 5L20 7\"/></svg>Verified</span>",
+      "css": ".ds-stamp{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:4px;border:1.5px solid currentColor;border-radius:3px;padding:2px 8px;font-size:.6875rem;line-height:1rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:var(--verified,#1d6b46);transform:rotate(-2deg);} @keyframes ds-stamp-press{0%{opacity:0;transform:rotate(-2deg) scale(1.4);}55%{opacity:1;transform:rotate(-2deg) scale(.95);}100%{opacity:1;transform:rotate(-2deg) scale(1);}} .ds-stamp-press{animation:ds-stamp-press 260ms cubic-bezier(.3,.7,.2,1) both;} @media (prefers-reduced-motion:reduce){.ds-stamp-press{animation:none;}}"
+    },
+    {
+      "name": "Neutral Stamp",
+      "kind": "chip",
+      "refersTo": "stamp-neutral",
+      "description": "The stamp form in second ink for completions with no verification claim (Converted, Combined). Never presses.",
+      "html": "<span class=\"ds-stamp-neutral\">Converted</span>",
+      "css": ".ds-stamp-neutral{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;border:1.5px solid currentColor;border-radius:3px;padding:2px 8px;font-size:.6875rem;line-height:1rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2,#3a3a37);transform:rotate(-2deg);}"
+    },
+    {
+      "name": "Fidelity Badges",
+      "kind": "chip",
+      "refersTo": "badge-exact",
+      "description": "Conversion honesty labels: Exact (ink outline), High quality (wash), Approximate layout (ochre).",
+      "html": "<span class=\"ds-badge ds-badge-exact\">Exact</span> <span class=\"ds-badge ds-badge-high\">High quality</span> <span class=\"ds-badge ds-badge-lossy\">Approximate layout</span>",
+      "css": ".ds-badge{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;border:1px solid;border-radius:3px;padding:2px 6px;font-size:.6875rem;line-height:1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;} .ds-badge-exact{border-color:color-mix(in oklab,var(--ink,#141414) 40%,transparent);background:var(--sheet,#fff);color:var(--ink,#141414);} .ds-badge-high{border-color:var(--rule,#dcdcd6);background:var(--wash,#f2f2ed);color:var(--ink-2,#3a3a37);} .ds-badge-lossy{border-color:color-mix(in oklab,var(--lossy,#855000) 45%,transparent);background:var(--lossy-wash,#f6ecd9);color:var(--lossy,#855000);}"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "card",
+      "refersTo": "file-type-tile",
+      "description": "One finding in the results sheet: type tile, name, tabular Original / Result / Saved in ink, and the Finding column.",
+      "html": "<div class=\"ds-ledger\"><div class=\"ds-ledger-head\"><span>File</span><span class=\"r\">Original</span><span class=\"r\">Result</span><span class=\"r\">Saved</span><span>Finding</span></div><div class=\"ds-row\"><div class=\"ds-file\"><span class=\"ds-tile\">WEBP</span><span><b>lossless-fast.webp</b><small>WebP image</small></span></div><span class=\"r ds-orig\">830 B</span><span class=\"r ds-res\">336 B</span><span class=\"r ds-saved\">−59.5%</span><span><span class=\"ds-stamp\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 5 5L20 7\"/></svg>Verified</span></span></div></div>",
+      "css": ".ds-ledger{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;color:var(--ink,#141414);border-top:2px solid var(--ink,#141414);font-variant-numeric:tabular-nums;} .ds-ledger-head,.ds-row{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem 6.5rem 5.5rem 9rem;gap:16px;align-items:center;border-bottom:1px solid var(--rule,#dcdcd6);} .ds-ledger-head{padding:10px 0;font-size:.6875rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted,#5f5f5a);} .ds-row{padding:20px 0;font-size:.875rem;} .r{text-align:right;} .ds-file{display:flex;gap:12px;align-items:center;min-width:0;} .ds-file b{display:block;font-weight:600;} .ds-file small{display:block;font-size:.75rem;color:var(--muted,#5f5f5a);margin-top:2px;} .ds-tile{display:flex;width:40px;height:40px;flex:none;align-items:center;justify-content:center;border:1px solid var(--rule,#dcdcd6);border-radius:6px;background:var(--sheet,#fff);font-size:.625rem;font-weight:700;letter-spacing:.025em;color:var(--ink-2,#3a3a37);} .ds-orig{color:var(--ink-2,#3a3a37);} .ds-res{font-weight:600;} .ds-saved{font-size:1rem;font-weight:700;letter-spacing:-.025em;} .ds-stamp{display:inline-flex;align-items:center;gap:4px;border:1.5px solid currentColor;border-radius:3px;padding:2px 8px;font-size:.6875rem;line-height:1rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--verified,#1d6b46);transform:rotate(-2deg);}"
+    },
+    {
+      "name": "Toggle Switch",
+      "kind": "input",
+      "refersTo": null,
+      "description": "38x22 pill: wash with hairline when off, ink when on (ochre for lossy options).",
+      "html": "<button class=\"ds-toggle\" role=\"switch\" aria-checked=\"true\"><span></span></button>",
+      "css": ".ds-toggle{position:relative;display:inline-flex;align-items:center;width:38px;height:22px;border-radius:9999px;border:1px solid var(--ink,#141414);background:var(--ink,#141414);cursor:pointer;transition:background-color 200ms ease-out,border-color 200ms ease-out;padding:0;} .ds-toggle span{width:16px;height:16px;border-radius:9999px;background:var(--paper,#fbfbf9);box-shadow:0 1px 2px rgb(0 0 0/.25);transform:translateX(18px);transition:transform 200ms ease-out;} .ds-toggle[aria-checked=false]{background:var(--wash,#f2f2ed);border-color:var(--rule,#dcdcd6);} .ds-toggle[aria-checked=false] span{transform:translateX(2px);background:var(--sheet,#fff);} .ds-toggle:focus-visible{outline:2px solid var(--ink,#141414);outline-offset:2px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Certificate of Analysis",
+    "overview": "Every file comes back as a lab finding: measured, compared, stamped. The page is a report sheet, not a marketing surface. Paper ground, iron ink, one-pixel rules, and a 2px ink rule that opens every section. Results sit in a fixed-column ledger (File, Original, Result, Saved, Finding) with tabular numerals so figures line up like a printed report. A right rail carries the totals, the method settings and the privacy note.\n\nThe one moment of theatre is the signature: when a file's comparison passes, a small outlined Verified stamp presses onto its row in stamp green. Everything else is quiet, ink-on-paper, and dense enough for professionals without frightening a casual user. Dark mode is the same sheet laid on a lightbox: ink ground, paper type, the same rules and the same three status hues lifted for contrast.\n\nMotion is state, not choreography: 150 to 220ms ease-out changes, rows that rise 6px into the ledger, panels that open by grid-row reveal. There is no page-load sequence. Reduced motion removes the stamp press and collapses every transition.",
+    "keyCharacteristics": [
+      "One family (Hanken Grotesk, self-hosted variable) at every size, stylistic set 1 on, tabular numerals for every figure.",
+      "Ink and paper carry the whole interface; colour appears only as a status claim.",
+      "Rules, not boxes: hairline dividers and 2px ink section rules define structure.",
+      "Square containers; 6px radius belongs to controls only.",
+      "The pressed Verified stamp is the single signature device."
+    ],
+    "rules": [
+      {
+        "name": "The Stamp Green Rule",
+        "body": "Green means \"verified by comparison\" and nothing else. No green buttons, links, savings figures, progress bars or success toasts. The Saved % column is ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Label Rule",
+        "body": "Ochre always accompanies a lossy or approximate result, and appears nowhere else. If a mode changes pixels, the label says so in ochre.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every byte count, percentage and count uses tabular numerals so columns align.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rank-by-Case Rule",
+        "body": "Small labels rank by uppercase and weight, never by shrinking below 0.6875rem.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled Sheet Rule",
+        "body": "Structure comes from a 1px rule or a 2px ink rule, not from shadowed cards. If a new surface needs a shadow to read as separate, it should be a rule instead.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every section with a 2px ink rule and separate rows with 1px hairlines (#dcdcd6).",
+      "**Do** keep containers square and give controls the 6px radius.",
+      "**Do** set every figure in tabular numerals and keep Saved % in ink.",
+      "**Do** reserve stamp green (#1d6b46) for a verified comparison and ochre (#855000) for anything lossy or approximate.",
+      "**Do** use the stamp form in second ink for neutral completions that make no verification claim.",
+      "**Do** keep state changes between 150 and 220ms ease-out, and remove the stamp press under reduced motion.",
+      "**Do** keep Hanken Grotesk self-hosted; nothing may be fetched from a font CDN."
+    ],
+    "donts": [
+      "**Don't** colour savings, buttons, links or progress in green; green is a verification claim.",
+      "**Don't** wrap content in shadowed or rounded cards; structure is ruled, not boxed.",
+      "**Don't** add a second typeface or a decorative display face.",
+      "**Don't** add page-load choreography; motion responds to state only.",
+      "**Don't** fake progress; bars reflect real worker progress or use the indeterminate sweep.",
+      "**Don't** centre a hero over a giant dashed drop zone with floating result cards."
+    ]
+  }
+}
