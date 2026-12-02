@@ -43,3 +43,8 @@ __screenshots__/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Impeccable design tooling
+.impeccable/
+DESIGN.md
+PRODUCT.md
