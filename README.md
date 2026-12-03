@@ -29,6 +29,25 @@ npm run format              # Prettier
 
 `dist/` is a static site. Host it anywhere; no server-side code is needed.
 
+### Analytics (optional)
+
+SlimFile can send anonymous usage stats to [Umami Cloud](https://cloud.umami.is) (free Hobby plan; cookieless,
+no consent banner needed). It is off unless `VITE_UMAMI_WEBSITE_ID` is set at build time (see `.env.example`),
+and it never runs in development. On Netlify, set it under *Site configuration → Environment variables* and
+redeploy.
+
+Besides page views, these custom events are sent. They appear under *Events* in Umami:
+
+| Event | Properties |
+|---|---|
+| `Compress` | `format`, `result` (verified / no-gain / failed / error), `mode`, `size` range, `saved` range |
+| `Convert` | `from`, `to`, `result`, `size` range |
+| `Combine` | `to`, `files` (count), `result` |
+| `Convert unsupported` | `ext` |
+| `Download` | `type` (file extension) |
+
+File names, file contents and exact sizes are never sent. Sizes and savings are reported only as coarse ranges.
+
 ## Supported formats (v1)
 
 The file type is detected from **magic bytes**, never from the file extension.

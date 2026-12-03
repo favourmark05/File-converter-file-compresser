@@ -14,8 +14,9 @@
     </svg>
     <p class="leading-relaxed text-muted">
       <strong class="font-semibold text-ink">Your files never leave your device.</strong>
-      Everything is processed locally in your browser using WebAssembly. Nothing is uploaded, logged
-      or stored on a server. You can even disconnect from the internet once the page has loaded.
+      Everything is processed locally in your browser using WebAssembly. Your files are never
+      uploaded or stored on a server. You can even disconnect from the internet once the page has
+      loaded. We count anonymous visits and file types, without cookies, to improve SlimFile.
     </p>
   </aside>
 </template>

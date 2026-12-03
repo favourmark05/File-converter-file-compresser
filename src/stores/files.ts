@@ -8,6 +8,7 @@ import {
   type OptimizeOptions,
 } from '@/types'
 import { formatBytes } from '@/utils/format'
+import { savingsBucket, sizeBucket, track } from '@/utils/analytics'
 import { useWorkerPool } from '@/composables/useWorkerPool'
 import { useSettingsStore } from './settings'
 
@@ -132,8 +133,16 @@ export const useFilesStore = defineStore('files', () => {
           verification: result.verification ?? '',
         })
       }
+      track('Compress', {
+        format: result.detected?.kind ?? 'unknown',
+        result: result.status,
+        mode: options.mode,
+        size: sizeBucket(it.size),
+        saved: savingsBucket(it.size, it.output?.size ?? it.size),
+      })
     } catch (err) {
       fail(id, err instanceof Error ? err.message : 'Unexpected error.')
+      track('Compress', { format: 'unknown', result: 'error', mode: options.mode })
     }
   }
 

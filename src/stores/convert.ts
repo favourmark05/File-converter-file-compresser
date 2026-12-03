@@ -19,6 +19,7 @@ import {
   type FidelityInfo,
 } from '@/converters/formats'
 import { formatBytes } from '@/utils/format'
+import { extensionOf, sizeBucket, track } from '@/utils/analytics'
 import { useWorkerPool } from '@/composables/useWorkerPool'
 
 export type ConvertStatus = 'detecting' | 'ready' | 'converting' | 'done' | 'failed' | 'unsupported'
@@ -164,6 +165,7 @@ export const useConvertStore = defineStore('convert', () => {
             }
           }
           if (detected.kind === 'unsupported') {
+            track('Convert unsupported', { ext: extensionOf(file.name) })
             it.status = 'unsupported'
             it.unsupportedReason = detected.reason
             it.source = undefined
@@ -252,7 +254,14 @@ export const useConvertStore = defineStore('convert', () => {
       cur.status = 'done'
       cur.progress = 1
       cur.stage = 'Done'
+      track('Convert', {
+        from: it.source.kind,
+        to: target,
+        result: 'done',
+        size: sizeBucket(it.size),
+      })
     } catch (err) {
+      track('Convert', { from: it.source.kind, to: target, result: 'failed' })
       const cur = get(id)
       if (!cur) return
       cur.status = 'failed'
@@ -309,6 +318,7 @@ export const useConvertStore = defineStore('convert', () => {
           warnings: result.warnings,
         }),
       )
+      track('Combine', { to: target, files: String(group.length), result: 'done' })
       for (const it of group) {
         it.status = 'ready'
         it.stage = ''
@@ -316,6 +326,7 @@ export const useConvertStore = defineStore('convert', () => {
       }
     } catch (err) {
       combineError.value = err instanceof Error ? err.message : 'Combining failed.'
+      track('Combine', { to: target, files: String(group.length), result: 'failed' })
       for (const it of group) {
         it.status = 'ready'
         it.stage = ''

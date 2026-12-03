@@ -1,7 +1,9 @@
 import { zip, type Zippable } from 'fflate'
+import { extensionOf, track } from './analytics'
 
 /** Triggers a browser download for a Blob. */
 export function saveBlob(blob: Blob, name: string): void {
+  track('Download', { type: extensionOf(name) })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
